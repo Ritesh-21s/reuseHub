@@ -176,8 +176,3 @@ I used the **Code0 VS Code extension** as a pair-programming assistant while bui
    - *Outcome:* Resolved the registration blocker cleanly.
 
 ---
-
-## Known Limitations
-
-- Online payment gateway integration is intentionally omitted in this initial version.
-- Chat currently supports text messaging (schema is extensible for future attachments).
