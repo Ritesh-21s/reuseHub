@@ -1,8 +1,8 @@
 # ReuseHub — Smart Student Resource Sharing Marketplace
 
-**Tagline:** *Give Resources a Second Life.*
+> **Give Resources a Second Life.**
 
-ReuseHub is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) student-to-student resource sharing marketplace where students can **sell, rent, exchange, or lend** unused academic and technical resources within their campus community.
+ReuseHub is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) student-to-student resource sharing marketplace where students can **sell, rent, exchange, or lend** unused academic and technical resources within their campus community.
 
 ---
 
@@ -27,10 +27,12 @@ Students frequently purchase expensive textbooks, scientific calculators, labora
 
 ## Technology Stack
 
-- **Frontend:** React.js, Vite, Tailwind CSS, React Router DOM, Axios, React Hook Form, Zod, Lucide React, Socket.IO Client
-- **Backend:** Node.js, Express.js, MongoDB Atlas, Mongoose, JWT, bcryptjs, Socket.IO, Multer, Zod
-- **Media Storage:** Cloudinary
-- **Security:** Helmet, CORS, Express Rate Limit, dotenv
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React.js, Vite, Tailwind CSS, React Router DOM, Axios, React Hook Form, Zod, Lucide React, Socket.IO Client |
+| **Backend** | Node.js, Express.js, MongoDB Atlas, Mongoose, JWT, bcryptjs, Socket.IO, Multer, Zod |
+| **Media Storage** | Cloudinary |
+| **Security** | Helmet, CORS, Express Rate Limit, dotenv |
 
 ---
 
@@ -46,20 +48,22 @@ reusehub/
 │   ├── routes/         # Express REST API routes
 │   ├── services/       # Cloudinary & notification services
 │   ├── sockets/        # Socket.IO authentication & room handlers
+│   ├── tests/          # Node.js API integration tests
 │   ├── utils/          # ApiError, ApiResponse, asyncHandler
 │   ├── validators/     # Zod request validation schemas
 │   ├── .env.example
 │   └── server.js
-└── frontend/
-    ├── src/
-    │   ├── api/        # Axios instance with JWT interceptors
-    │   ├── components/ # Reusable UI, listing, and notification components
-    │   ├── context/    # AuthContext & SocketContext
-    │   ├── pages/      # Home, Explore, ListItem, ListingDetails, MyListings, MyRequests, Messages, Wishlist, Notifications, Profile, Login, Register
-    │   ├── routes/     # ProtectedRoute
-    │   └── utils/      # Constants & helpers
-    ├── .env.example
-    └── vite.config.js
+├── frontend/
+│   ├── src/
+│   │   ├── api/        # Axios instance with JWT interceptors
+│   │   ├── components/ # Reusable UI, listing, and notification components
+│   │   ├── context/    # AuthContext & SocketContext
+│   │   ├── pages/      # Home, Explore, ListItem, ListingDetails, MyListings, MyRequests, Messages, Wishlist, Notifications, Profile, Login, Register
+│   │   ├── routes/     # ProtectedRoute
+│   │   └── utils/      # Constants & helpers
+│   ├── .env.example
+│   └── vite.config.js
+└── docs/               # Application screenshots
 ```
 
 ---
@@ -80,45 +84,36 @@ reusehub/
 
 ## API Overview
 
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- `GET /api/users/:id/profile`, `PUT /api/users/profile`, `PUT /api/users/change-password`
-- `GET /api/listings`, `GET /api/listings/my`, `GET /api/listings/:id`, `POST /api/listings`, `PUT /api/listings/:id`, `PATCH /api/listings/:id/status`, `DELETE /api/listings/:id`
-- `POST /api/upload/images`, `DELETE /api/upload/images/:publicId`
-- `POST /api/requests`, `GET /api/requests/sent`, `GET /api/requests/received`, `PATCH /api/requests/:id/accept|reject|cancel|complete`
-- `POST /api/conversations`, `GET /api/conversations`, `GET /api/conversations/:id/messages`, `POST /api/conversations/:id/messages`
-- `GET /api/wishlist`, `POST /api/wishlist/:listingId`, `DELETE /api/wishlist/:listingId`
-- `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`
-- `POST /api/reviews`, `GET /api/reviews/user/:userId`
-- `POST /api/reports`
+- **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- **Users:** `GET /api/users/:id/profile`, `PUT /api/users/profile`, `PUT /api/users/change-password`
+- **Listings:** `GET /api/listings`, `GET /api/listings/my`, `GET /api/listings/:id`, `POST /api/listings`, `PUT /api/listings/:id`, `PATCH /api/listings/:id/status`, `DELETE /api/listings/:id`
+- **Upload:** `POST /api/upload/images`, `DELETE /api/upload/images/:publicId`
+- **Requests:** `POST /api/requests`, `GET /api/requests/sent`, `GET /api/requests/received`, `PATCH /api/requests/:id/accept|reject|cancel|complete`
+- **Chat:** `POST /api/conversations`, `GET /api/conversations`, `GET /api/conversations/:id/messages`, `POST /api/conversations/:id/messages`
+- **Wishlist:** `GET /api/wishlist`, `POST /api/wishlist/:listingId`, `DELETE /api/wishlist/:listingId`
+- **Notifications:** `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`
+- **Reviews & Reports:** `POST /api/reviews`, `GET /api/reviews/user/:userId`, `POST /api/reports`
 
 ---
 
 ## Setup & Installation
 
 ### 1. Backend Setup
+
 ```bash
 cd backend
 npm install
 cp .env.example .env
 ```
-Update `backend/.env` with your MongoDB Atlas URI, JWT secret, and Cloudinary credentials:
-```env
-PORT=5000
-NODE_ENV=development
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/reusehub
-JWT_SECRET=your_strong_jwt_secret
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-```
-Start the backend:
+
+Update `backend/.env` with your MongoDB Atlas URI, JWT secret, and Cloudinary credentials, then start the server:
+
 ```bash
 npm run dev
 ```
 
 ### 2. Frontend Setup
+
 ```bash
 cd frontend
 npm install
@@ -126,16 +121,12 @@ cp .env.example .env
 npm run dev
 ```
 
----
+### 3. Run Integration Tests
 
-## Testing Checklist
-
-1. Register two student accounts and verify login, logout, and browser refresh persistence.
-2. Create **Sell**, **Rent**, **Exchange**, and **Lend** listings with multiple Cloudinary images.
-3. Search, filter, sort, and paginate listings on `/explore`.
-4. Send rental, exchange, and lending requests; test accept, reject, cancel, and complete flows.
-5. Chat in real time between two accounts and verify message persistence across reloads.
-6. Test wishlist add/remove, notifications, post-transaction reviews, and listing reports.
+```bash
+cd backend
+npm test
+```
 
 ---
 
@@ -190,5 +181,3 @@ I used the **Code0 VS Code extension** as a pair-programming assistant while bui
 
 - Online payment gateway integration is intentionally omitted in this initial version.
 - Chat currently supports text messaging (schema is extensible for future attachments).
-#   r e u s e H u b  
- 
