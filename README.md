@@ -12,6 +12,12 @@ Students frequently purchase expensive textbooks, scientific calculators, labora
 
 ---
 
+## Live Demo
+**App:** https://resuehub.vercel.app
+**API health:** https://reusehub-j84b.onrender.com/api/health
+
+---
+
 ## Key Features
 
 - **Student-Only Marketplace (No Admin):** Every registered user has the same Student role with strict backend ownership checks.
